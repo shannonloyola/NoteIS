@@ -1,0 +1,335 @@
+/* --------------------------------------------------
+   PREMIUM DASHBOARD UI — MODERN SAAS LOOK
+-------------------------------------------------- */
+
+:root {
+  /* MAIN THEME COLORS */
+  --accent: #c8102e;        /* Premium red */
+  --accent-soft: #f8d7dc;
+  --accent-dark: #9e0d24;
+
+  --bg: #f3f4f6;            /* Light gray background */
+  --surface: #ffffff;       /* Cards / panels */
+  --surface-glass: rgba(255, 255, 255, 0.65);
+  --surface-glass-dark: rgba(255, 255, 255, 0.4);
+
+  --border: #e5e5e5;
+  --text: #111111;
+  --text-light: #565656;
+  --muted: #8a8a8a;
+
+  --radius: 16px;
+  --radius-sm: 10px;
+
+  --shadow-soft: 0 4px 16px rgba(0,0,0,0.05);
+  --shadow-md: 0 8px 28px rgba(0,0,0,0.08);
+  --shadow-hard: 0 12px 40px rgba(0,0,0,0.12);
+
+  --blur: 14px;
+}
+
+/* --------------------------------------------------
+   GLOBAL
+-------------------------------------------------- */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg);
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--text);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------
+   SIDEBAR (Floating Apple-Style)
+-------------------------------------------------- */
+
+.sidebar {
+  width: 260px;
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  background: var(--surface-glass);
+  backdrop-filter: blur(var(--blur));
+  border-right: 1px solid rgba(255,255,255,0.3);
+
+  box-shadow: var(--shadow-hard);
+  border-radius: 0 24px 24px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+  background: var(--accent);
+  color: white;
+  font-weight: 800;
+  font-size: 22px;
+  box-shadow: 0 8px 18px rgba(200, 16, 46, 0.35);
+}
+
+.brand-title {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.brand-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Sidebar Items */
+.nav-item {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-light);
+  transition: all 0.25s ease;
+}
+
+.nav-item:hover {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  transform: translateX(4px);
+}
+
+.nav-item.active {
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  padding-left: 10px;
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------
+   CONTENT AREA
+-------------------------------------------------- */
+
+.container {
+  flex: 1;
+  padding: 40px 48px;
+  overflow-y: auto;
+}
+
+.content {
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* --------------------------------------------------
+   HEADER
+-------------------------------------------------- */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-title {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.header-sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+}
+
+/* --------------------------------------------------
+   BUTTONS (Apple-style)
+-------------------------------------------------- */
+
+.btn {
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(200, 16, 46, 0.25);
+}
+
+.btn.primary:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-light);
+}
+
+.btn.ghost:hover {
+  background: var(--surface);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------
+   SEARCH
+-------------------------------------------------- */
+
+.search {
+  background: white;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  width: 260px;
+  display: flex;
+  align-items: center;
+
+  box-shadow: var(--shadow-soft);
+}
+
+.search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: var(--text);
+}
+
+/* --------------------------------------------------
+   CARDS (Dashboard look)
+-------------------------------------------------- */
+
+.card {
+  background: var(--surface);
+  padding: 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  transition: 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* --------------------------------------------------
+   NOTE CARDS (Grid)
+-------------------------------------------------- */
+
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.note-card {
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.note-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hard);
+}
+
+.note-card .title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.note-card .meta {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+/* --------------------------------------------------
+   EDITOR PANEL
+-------------------------------------------------- */
+
+.editor {
+  display: flex;
+  gap: 28px;
+}
+
+.editor .left {
+  width: 300px;
+}
+
+.editor .right {
+  flex: 1;
+  animation: fadeIn 0.4s ease;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------------------------
+   TASK LIST
+-------------------------------------------------- */
+
+.task {
+  background: var(--surface);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-soft);
+}
+
+.task.done {
+  opacity: 0.6;
+  text-decoration: line-through;
+  background: #f8f8f8;
+}
